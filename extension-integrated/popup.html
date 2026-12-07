@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zeta Story Journal</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="integration/adapter.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main>
+    <button id="open-journal" type="button" disabled>개체 도감 열기</button>
+    <p id="journal-error" role="status"></p>
+    <p id="outside" role="status">현재 탭을 확인하고 있습니다.</p>
+    <article id="panel" hidden>
+      <header><div><p class="product" lang="en">Zeta Story Journal</p><h1>대화 연결 진단</h1></div><span id="version"></span></header>
+      <section aria-label="현재 연결">
+        <dl class="connection">
+          <div><dt>제타 웹</dt><dd>대화방 열림</dd></div>
+          <div><dt>대화방 ID</dt><dd id="room" class="id"></dd></div>
+          <div><dt>대화 프레임</dt><dd id="frame">검사 전</dd></div>
+          <div><dt>화면 상태</dt><dd id="screen" data-state="unknown">화면 상태 미확인 · 검사 보류</dd></div>
+        </dl>
+        <button id="connect" type="button">연결 확인</button>
+      </section>
+      <section aria-labelledby="sample-heading">
+        <h2 id="sample-heading">본문 검사</h2>
+        <button id="sample" type="button" disabled>본문 검사</button>
+        <div id="readout" hidden>
+          <dl class="counts">
+            <div><dt>로드된 텍스트 후보</dt><dd id="total"></dd></div>
+            <div><dt>선택된 텍스트</dt><dd id="selected"></dd></div>
+            <div><dt>제외</dt><dd id="excluded"></dd></div>
+          </dl>
+          <h3>최근 선택 본문 <span>미확정 샘플</span></h3>
+          <p id="speaker"></p><p id="body"></p>
+        </div>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+      <section aria-labelledby="diagnose">
+        <button id="diagnose" type="button">화면 전체 진단</button>
+        <p id="diagnostic-status" role="status" aria-live="polite"></p>
+        <pre id="diagnostic-report" tabindex="0" aria-label="원문 없는 화면 진단 결과" hidden></pre>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

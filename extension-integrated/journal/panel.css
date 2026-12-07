@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  --gutter: clamp(12px, 4vw, 20px);
+  font: 14px/1.55 "Segoe UI", "Malgun Gothic", sans-serif;
+  background: #18161c;
+  color: #f2eef8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; word-break: keep-all; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid #c7adff; outline-offset: 3px; }
+
+.room-bar { display: grid; gap: 2px; padding: 8px var(--gutter); background: #25212c; border-bottom: 1px solid #3b3544; }
+#room-name { color: #e3d8f2; font-size: 14px; font-weight: 600; }
+.room-bar small { font-size: 13px; color: #c4bbcf; }
+.journal-panel { flex: 1; width: 100%; min-height: min(250px, 50dvh); border: 0; border-radius: 0; }
+#room-state, #age-choices, #recovery { padding: 12px var(--gutter); }
+#room-state p { margin: 0; }
+#age-choices, #recovery { max-height: 36dvh; overflow: auto; border-top: 1px solid #3b3544; }
+#feedback { margin: 0; padding-inline: var(--gutter); max-height: 22dvh; overflow: auto; }
+#feedback:not(:empty) { padding-block: 8px; }
+#recovery pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+
+#room-state button, #recovery button, .age-choice button {
+  min-height: 40px; max-width: 100%; padding: 7px 13px; margin-top: 8px;
+  border: 1px solid #514958; border-radius: 8px; background: #2a2631; color: #e6dfee;
+  font-size: 14px; font-weight: 600; line-height: 1.4;
+}
+#room-state button:hover, #recovery button:hover, .age-choice button:enabled:hover { background: #3a3343; }
+.age-choice fieldset { min-width: 0; margin: 0; padding: 10px; border: 1px solid #514557; border-radius: 9px; }
+.age-choice + .age-choice { margin-top: 10px; }
+.age-choice legend { max-width: 100%; padding-inline: 4px; color: #dac6ed; font-weight: 600; }
+.age-choice p { margin: 4px 0 8px; }
+.age-choice label { display: block; padding-block: 4px; }
+.age-choice input { accent-color: #c7adf3; }
+.age-choice button { margin-inline-end: 4px; }
+.age-choice button[data-action="confirm"]:enabled { background: #c7adf3; border-color: transparent; color: #251833; }
+.age-choice button:disabled { opacity: .6; cursor: default; }

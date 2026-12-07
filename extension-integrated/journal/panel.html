@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>개체 도감 · Zeta Story Journal</title>
+  <link rel="stylesheet" href="journal.css"><link rel="stylesheet" href="panel.css">
+  <script defer src="../integration/adapter.js"></script>
+  <script defer src="store.js"></script><script defer src="storage.js"></script>
+  <script defer src="rules.js"></script><script defer src="collector.js"></script>
+  <script defer src="age.js"></script><script defer src="timeline.js"></script>
+  <script defer src="journal.js"></script><script defer src="age-choice.js"></script>
+  <script defer src="panel-host.js"></script>
+</head>
+<body>
+  <header class="room-bar">
+    <span id="room-name" role="status" hidden>대화방에 연결되었습니다.</span>
+    <small>현재 버전은 수동 기록을 지원합니다. 자동 수집은 제공되지 않습니다.</small>
+  </header>
+  <section id="room-state" aria-live="polite"><p id="message">대화방을 확인하고 있습니다.</p>
+    <button type="button" id="retry" hidden>다시 확인</button></section>
+  <section id="recovery" hidden><details><summary>이전 편집 초안 보기</summary><pre></pre></details>
+    <button type="button">초안 지우기</button></section>
+  <button type="button" id="toggle" aria-controls="journal-panel" hidden>개체 도감</button>
+  <main id="journal-panel" class="journal-panel" aria-label="개체 도감" hidden></main>
+  <section id="age-choices" aria-label="시간 경과 적용 대상" hidden></section>
+  <p id="feedback" role="status"></p>
+</body></html>

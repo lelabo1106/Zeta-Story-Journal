@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Zeta Story Journal",
+  "version": "0.7.5",
+  "description": "대화방별 수동 개체 도감과 읽기 전용 화면 진단을 제공합니다.",
+  "permissions": ["sidePanel"],
+  "minimum_chrome_version": "121",
+  "host_permissions": [
+    "https://zeta-ai.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Zeta Story Journal"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://zeta-ai.io/ko/rooms/*"
+      ],
+      "js": [
+        "bridge.js",
+        "portal.js",
+        "evidence.js",
+        "screen.js",
+        "main.js",
+        "integration/room-context.js"
+      ],
+      "all_frames": false,
+      "world": "ISOLATED",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://frame.pingpong.ai/*"
+      ],
+      "js": [
+        "bridge.js",
+        "portal.js",
+        "evidence.js",
+        "screen.js",
+        "header.js",
+        "items.js",
+        "messages.js",
+        "scene.js"
+      ],
+      "all_frames": true,
+      "world": "ISOLATED",
+      "run_at": "document_start"
+    }
+  ]
+}

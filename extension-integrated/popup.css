@@ -1,0 +1,35 @@
+:root { color-scheme: light; font: 14px/1.5 "Malgun Gothic", sans-serif; color: #24372f; background: #f7f8f4; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 366px; }
+main { padding: 18px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+.product { margin: 0; font: 600 13px/1.4 "Segoe UI", sans-serif; color: #466254; }
+h1 { margin: 3px 0 0; font-size: 22px; line-height: 1.3; }
+#version { font: 12px/1.5 Consolas, monospace; color: #496355; }
+section { padding: 13px 15px; margin-top: 10px; background: #fff; border: 1px solid #d6dfd8; border-radius: 9px; }
+dl, p, h2, h3 { margin: 0; }
+h2 { font-size: 16px; }
+h3 { font-size: 13px; }
+h3 span, #status, #outside { color: #46594e; }
+h3 span { margin-left: 5px; font-weight: 400; }
+.connection div { display: grid; grid-template-columns: 78px 1fr; gap: 8px; padding: 2px 0; }
+dt { color: #52655b; }
+dd { margin: 0; overflow-wrap: anywhere; }
+.id { font: 12px/1.7 Consolas, monospace; }
+#status, #outside { font-size: 13px; }
+#screen[data-state="ready"] { color: #285c46; font-weight: 600; }
+button { width: 100%; margin-top: 10px; padding: 7px; border: 1px solid #285c46; border-radius: 5px; background: #285c46; color: white; font: inherit; font-weight: 600; cursor: pointer; }
+#connect { background: white; color: #285c46; }
+button:disabled, #connect:disabled { color: #68746d; background: #edf0ec; border-color: #dae1da; cursor: default; }
+:focus-visible { outline: 2px solid #477de0; outline-offset: 2px; }
+.counts { display: grid; grid-template-columns: repeat(3,1fr); margin: 12px 0; border-block: 1px solid #dae1da; padding: 7px 0; }
+.counts dt { font-size: 12px; }
+.counts dd { font: 600 18px/1.4 Consolas, monospace; }
+#speaker { margin-top: 4px; font-weight: 600; }
+#body, #speaker { white-space: pre-wrap; overflow-wrap: anywhere; }
+#diagnose { margin-top: 0; color: #285c46; background: white; }
+#diagnostic-status:not(:empty) { margin-top: 7px; font-size: 13px; }
+#diagnostic-report { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 13px; max-height: 21em; overflow-y: auto; }
+#panel:has(#diagnostic-report:not([hidden])) .connection > div:has(#room) { display: none; }
+#status { margin: 10px 2px 0; }
+[hidden] { display: none !important; }
