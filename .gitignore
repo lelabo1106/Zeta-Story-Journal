@@ -1,0 +1,36 @@
+# Local configuration and private material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+cookies*.json
+private/
+local-data/
+
+# Browser profiles, local stores and runtime output
+zsj-integrated-*/
+chrome-profile*/
+user-data*/
+Default/
+IndexedDB/
+*.sqlite*
+*.ldb
+*.log
+*.dmp
+test-results/
+screenshots/
+artifacts/
+coverage/
+
+# Dependency caches and editor or OS files
+node_modules/
+.cache/
+tmp/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
